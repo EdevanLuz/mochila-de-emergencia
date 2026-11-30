@@ -9,7 +9,7 @@ class ItemCreateView(CreateView):
     model = ItemMochila
     form_class = ItemMochilaForm
     template_name = 'item_mochila/item_form.html'
-    success_url = reverse_lazy('item_mochila:item_list')
+    success_url = reverse_lazy('item_mochila:item_create')
 
 
 class ItemListView(ListView):
