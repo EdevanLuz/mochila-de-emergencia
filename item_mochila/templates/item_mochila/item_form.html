@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Item da Mochila</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; background-color: #f9f9f9; }
+        h1 { color: #333; }
+        form p { margin-bottom: 1rem; }
+        input[type="text"], input[type="date"] { padding: 0.5rem; width: 100%; max-width: 300px; box-sizing: border-box; }
+        button { padding: 0.6rem 1.2rem; background-color: #007bff; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        button:hover { background-color: #0056b3; }
+        a { margin-top: 1rem; display: inline-block; color: #007bff; text-decoration: none; }
+        .errorlist { color: #dc3545; list-style: none; padding: 0; margin-bottom: 1rem; }
+        .non-field-errors { background-color: #f8d7da; color: #721c24; padding: 0.75rem; border-radius: 4px; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <h1>Cadastrar Novo Item</h1>
+    
+    {% if form.non_field_errors %}
+        <div class="non-field-errors">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Salvar Item</button>
+    </form>
+    
+    <br>
+    <a href="/admin/">← Voltar ao Admin</a>
+</body>
+</html>

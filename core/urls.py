@@ -16,7 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from item_mochila.views import ItemCreateView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('cadastrar-item/', ItemCreateView.as_view(), name='item_create'),
 ]
