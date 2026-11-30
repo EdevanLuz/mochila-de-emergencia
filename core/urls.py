@@ -15,10 +15,9 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
-from item_mochila.views import ItemCreateView
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('cadastrar-item/', ItemCreateView.as_view(), name='item_create'),
+    path('', include('item_mochila.urls')),
 ]
