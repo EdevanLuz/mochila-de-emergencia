@@ -30,9 +30,22 @@
                                 <p class="text-sm text-gray-400 mt-1">Sem data de validade definida</p>
                             {% endif %}
                         </div>
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                            Cadastrado
-                        </span>
+                        <div class="flex items-center gap-4">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                Cadastrado
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <a href="{% url 'item_mochila:item_update' item.pk %}" class="text-blue-600 hover:text-blue-800 text-sm font-medium transition-colors">
+                                    Editar
+                                </a>
+                                <form method="post" action="{% url 'item_mochila:item_delete' item.pk %}" class="inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="text-red-600 hover:text-red-800 text-sm font-medium transition-colors" onclick="return confirm('Tem certeza que deseja excluir este item?');">
+                                        Excluir
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
                     </li>
                 {% endfor %}
             </ul>
