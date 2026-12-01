@@ -9,5 +9,12 @@ class ItemMochilaForm(forms.ModelForm):
         widgets = {
             'nome': forms.TextInput(attrs={'class': 'w-full'}),
             'quantidade': forms.NumberInput(attrs={'class': 'w-full', 'min': '1'}),
-            'data_validade': forms.TextInput(attrs={'data-mask': 'date', 'placeholder': 'DD/MM/AAAA'}),
+            'data_validade': forms.DateInput(
+                attrs={'type': 'text', 'data-mask': 'date', 'placeholder': 'DD/MM/AAAA'},
+                format='%d/%m/%Y'
+            ),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['data_validade'].input_formats = ('%d/%m/%Y',)
