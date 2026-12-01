@@ -25,7 +25,7 @@
                     {% with status=item.data_validade|expiration_status %}
                         <li class="py-4 flex justify-between items-center">
                             <div>
-                                <p class="font-medium text-gray-800 text-lg">{{ item.nome }}</p>
+                                <p class="font-medium text-gray-800 text-lg">{{ item.nome }} <span class="text-sm font-normal text-gray-500">(Qtd: {{ item.quantidade }})</span></p>
                                 {% if item.data_validade %}
                                     {% if status == 'expired' %}
                                         <p class="text-sm text-red-600 mt-1 font-semibold">Vencido em {{ item.data_validade|date:"d/m/Y" }}</p>
