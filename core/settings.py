@@ -103,13 +103,31 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'pt-br'
+
 
 TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
 USE_TZ = True
+
+# Custom Date Input Formats to support Brazilian format (DD/MM/YYYY)
+# O formato brasileiro deve estar em primeiro lugar para garantir a interpretação correta.
+DATE_INPUT_FORMATS = [
+    '%d/%m/%Y',       # Brazilian format (DD/MM/YYYY) - PRIORITIZED
+    '%Y-%m-%d',       # ISO format
+    '%m/%d/%Y',       # US format (MM/DD/YYYY)
+    '%m/%d/%y',       # US short format
+    '%b %d %Y',       # Jan 01 2023
+    '%b %d, %Y',      # Jan 01, 2023
+    '%d %b %Y',       # 01 Jan 2023
+    '%d %b, %Y',      # 01 Jan, 2023
+    '%B %d %Y',       # January 01 2023
+    '%B %d, %Y',      # January 01, 2023
+    '%d %B %Y',       # 01 January 2023
+    '%d %B, %Y',      # 01 January, 2023
+]
 
 
 # Static files (CSS, JavaScript, Images)
