@@ -11,7 +11,7 @@ def expiration_status(value):
         return 'no_date'
     
     try:
-        # Garpe que funciona tanto com datetime quanto com date
+        # Garante que funciona tanto com datetime quanto com date
         exp_date = value.date() if hasattr(value, 'date') else value
         today = timezone.now().date()
         delta = (exp_date - today).days
