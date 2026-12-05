@@ -5,11 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% if object %}Editar Item{% else %}Cadastrar Item da Mochila{% endif %}</title>
-    <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- HTMX -->
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
     
     <script>
@@ -46,46 +43,157 @@
         }
     </script>
     <style>
-        .django-form p { margin-bottom: 1rem; }
-        .django-form label { display: block; font-size: 0.875rem; font-weight: 600; color: #564338; margin-bottom: 0.5rem; font-family: 'Instrument Sans', sans-serif; }
-        .django-form input[type="text"], 
-        .django-form input[type="date"], 
-        .django-form select, 
-        .django-form textarea {
-            display: block; width: 100%; padding: 0.75rem 1rem; border: 1px solid #DDC1B3; border-radius: 0.5rem; background-color: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); transition: border-color 0.12s, box-shadow 0.12s; font-family: 'Instrument Sans', sans-serif;
+        body {
+            background-color: #FFF8F6;
+            background-image: 
+                linear-gradient(to bottom, rgba(255, 248, 246, 0.7) 0%, rgba(255, 248, 246, 0.95) 40%, #FFF8F6 100%),
+                url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed;
         }
-        .django-form input:focus, .django-form select:focus, .django-form textarea:focus { outline: none; border-color: #903F00; box-shadow: 0 0 0 3px rgba(144, 63, 0, 0.15); }
-        .django-form .errorlist { color: #BA1A1A; list-style: none; padding: 0; margin: 0.5rem 0 0; font-size: 0.875rem; }
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #DDC1B3;
+            border-radius: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.8);
+            font-family: 'Instrument Sans', sans-serif;
+            color: #231914;
+            transition: border-color 0.12s, box-shadow 0.12s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #903F00;
+            box-shadow: 0 0 0 3px rgba(144, 63, 0, 0.15);
+        }
+        .form-input::placeholder {
+            color: #564338;
+            opacity: 0.6;
+        }
+        .btn-primary {
+            background-color: #903F00;
+            color: #FFFFFF;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            transition: background-color 0.12s;
+        }
+        .btn-primary:hover {
+            background-color: #B45309;
+        }
+        .stepper-btn {
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #DDC1B3;
+            border-radius: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #564338;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: background-color 0.12s;
+        }
+        .stepper-btn:hover {
+            background-color: #F8E4DB;
+        }
+        .errorlist {
+            color: #BA1A1A;
+            list-style: none;
+            padding: 0;
+            margin: 0.5rem 0 0;
+            font-size: 0.875rem;
+        }
     </style>
 </head>
-<body class="bg-background min-h-screen flex items-center justify-center font-body text-text">
-    <div class="w-full max-w-md mx-4 bg-surface-container-lowest/80 backdrop-blur-md border border-border/60 rounded-md p-6">
-        <h1 class="text-2xl font-bold text-text mb-6 font-sans">{% if object %}Editar Item{% else %}Cadastrar Novo Item{% endif %}</h1>
+<body class="min-h-screen flex items-center justify-center font-body text-text p-4">
+    <div class="w-full max-w-md">
         
-        <!-- Mensagem de Sucesso -->
-        {% if request.method == "POST" and not form.errors %}
-        <div id="success-message" class="mb-4 p-3 bg-secondary-container text-on-secondary-container rounded-md text-sm font-semibold">
-            Item {% if object %}atualizado{% else %}cadastrado{% endif %} com sucesso!
+        <!-- Cabeçalho -->
+        <div class="flex items-center gap-3 mb-6">
+            <a href="{% url 'item_mochila:item_list' %}" class="p-2 rounded-full hover:bg-white/50 transition duration-120 shrink-0 bg-white/50 backdrop-blur-sm border border-border/40">
+                <svg class="w-5 h-5 text-text" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </a>
+            <div>
+                <h1 class="text-2xl font-bold text-text font-sans tracking-tight">{% if object %}Editar Item{% else %}Cadastrar Novo Item{% endif %}</h1>
+                <p class="text-sm text-text-variant">Preencha os dados do suprimento</p>
+            </div>
         </div>
-        {% endif %}
 
-        {% if form.non_field_errors %}
-            <div class="mb-4 p-3 bg-error-container text-error rounded-md text-sm font-semibold">{{ form.non_field_errors }}</div>
-        {% endif %}
+        <!-- Card do Formulário -->
+        <div class="bg-white/85 backdrop-blur-md border border-border/60 rounded-lg p-6 shadow-sm">
+            
+            <!-- Mensagem de Sucesso -->
+            {% if request.method == "POST" and not form.errors %}
+            <div id="success-message" class="mb-4 p-3 bg-secondary-container text-on-secondary-container rounded-md text-sm font-semibold flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Item {% if object %}atualizado{% else %}cadastrado{% endif %} com sucesso!
+            </div>
+            {% endif %}
 
-        <!-- Contêiner para troca dinâmica via HTMX -->
-        <div id="form-container">
-            <form method="post" hx-post="." hx-target="#form-container" hx-swap="outerHTML" class="django-form space-y-4">
-                {% csrf_token %}
-                {{ form.as_p }}
-                <button type="submit" class="w-full py-2.5 px-4 bg-primary text-white font-semibold rounded-md hover:bg-primary-container focus:outline-none focus:ring-2 focus:ring-primary/30 transition duration-120">
-                    Salvar Alterações
-                </button>
-            </form>
-        </div>
-        
-        <div class="mt-6 pt-4 border-t border-border/40">
-            <a href="{% url 'item_mochila:item_list' %}" class="text-text-variant hover:text-primary text-sm font-semibold flex items-center gap-1 transition duration-120">← Voltar à Lista</a>
+            {% if form.non_field_errors %}
+                <div class="mb-4 p-3 bg-error-container text-error rounded-md text-sm font-semibold">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <!-- Contêiner para troca dinâmica via HTMX -->
+            <div id="form-container">
+                <form method="post" hx-post="." hx-target="#form-container" hx-swap="outerHTML" class="space-y-5">
+                    {% csrf_token %}
+                    
+                    <!-- Campo: Nome -->
+                    <div>
+                        <label class="block text-sm font-semibold text-text mb-1.5">Nome:</label>
+                        <input type="text" name="nome" value="{{ form.nome.value|default:'' }}" placeholder="Ex: Água mineral 2L"
+                               class="form-input">
+                        {% if form.nome.errors %}
+                            <p class="errorlist">{{ form.nome.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Campo: Quantidade (Stepper) -->
+                    <div>
+                        <label class="block text-sm font-semibold text-text mb-1.5">Quantidade:</label>
+                        <div class="flex items-center gap-3">
+                            <button type="button" id="qty-minus" class="stepper-btn">−</button>
+                            <input type="number" id="qty-input" name="quantidade" value="{{ form.quantidade.value|default:1 }}" min="1"
+                                   class="form-input text-center font-mono">
+                            <button type="button" id="qty-plus" class="stepper-btn">+</button>
+                        </div>
+                        <p class="mt-1.5 text-xs text-text-variant">Quantidade do item</p>
+                    </div>
+
+                    <!-- Campo: Data validade -->
+                    <div>
+                        <label class="block text-sm font-semibold text-text mb-1.5">Data validade:</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <svg class="w-5 h-5 text-text-variant" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            </div>
+                            <input type="text" name="data_validade" id="data_validade" value="{{ form.data_validade.value|default:'' }}" placeholder="DD/MM/AAAA"
+                                   data-mask="date"
+                                   class="form-input pl-10">
+                        </div>
+                        {% if form.data_validade.errors %}
+                            <p class="errorlist">{{ form.data_validade.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Botão Salvar -->
+                    <button type="submit" class="btn-primary w-full py-3.5 px-4 flex items-center justify-center gap-2 mt-6">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        Salvar Alterações
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Link Voltar -->
+            <div class="mt-6 pt-4 border-t border-border/40">
+                <a href="{% url 'item_mochila:item_list' %}" class="flex items-center justify-center gap-2 text-primary hover:text-primary-container text-sm font-semibold transition duration-120">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    Voltar à Lista
+                </a>
+            </div>
         </div>
     </div>
 </body>
@@ -93,7 +201,8 @@
 {% else %}
     <!-- Resposta parcial para HTMX -->
     {% if request.method == "POST" and not form.errors %}
-    <div id="success-message" class="mb-4 p-3 bg-secondary-container text-on-secondary-container rounded-md text-sm font-semibold">
+    <div id="success-message" class="mb-4 p-3 bg-secondary-container text-on-secondary-container rounded-md text-sm font-semibold flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
         Item {% if object %}atualizado{% else %}cadastrado{% endif %} com sucesso!
     </div>
     {% endif %}
@@ -103,10 +212,50 @@
     {% endif %}
 
     <div id="form-container">
-        <form method="post" hx-post="." hx-target="#form-container" hx-swap="outerHTML" class="django-form space-y-4">
+        <form method="post" hx-post="." hx-target="#form-container" hx-swap="outerHTML" class="space-y-5">
             {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit" class="w-full py-2.5 px-4 bg-primary text-white font-semibold rounded-md hover:bg-primary-container focus:outline-none focus:ring-2 focus:ring-primary/30 transition duration-120">
+            
+            <!-- Campo: Nome -->
+            <div>
+                <label class="block text-sm font-semibold text-text mb-1.5">Nome:</label>
+                <input type="text" name="nome" value="{{ form.nome.value|default:'' }}" placeholder="Ex: Água mineral 2L"
+                       class="form-input">
+                {% if form.nome.errors %}
+                    <p class="errorlist">{{ form.nome.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Campo: Quantidade (Stepper) -->
+            <div>
+                <label class="block text-sm font-semibold text-text mb-1.5">Quantidade:</label>
+                <div class="flex items-center gap-3">
+                    <button type="button" id="qty-minus" class="stepper-btn">−</button>
+                    <input type="number" id="qty-input" name="quantidade" value="{{ form.quantidade.value|default:1 }}" min="1"
+                           class="form-input text-center font-mono">
+                    <button type="button" id="qty-plus" class="stepper-btn">+</button>
+                </div>
+                <p class="mt-1.5 text-xs text-text-variant">Quantidade do item</p>
+            </div>
+
+            <!-- Campo: Data validade -->
+            <div>
+                <label class="block text-sm font-semibold text-text mb-1.5">Data validade:</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg class="w-5 h-5 text-text-variant" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <input type="text" name="data_validade" id="data_validade" value="{{ form.data_validade.value|default:'' }}" placeholder="DD/MM/AAAA"
+                           data-mask="date"
+                           class="form-input pl-10">
+                </div>
+                {% if form.data_validade.errors %}
+                    <p class="errorlist">{{ form.data_validade.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Botão Salvar -->
+            <button type="submit" class="btn-primary w-full py-3.5 px-4 flex items-center justify-center gap-2 mt-6">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                 Salvar Alterações
             </button>
         </form>
@@ -114,6 +263,23 @@
 {% endif %}
 
 <script>
+    // Lógica do Stepper de Quantidade
+    const qtyInput = document.getElementById('qty-input');
+    const qtyMinus = document.getElementById('qty-minus');
+    const qtyPlus = document.getElementById('qty-plus');
+
+    if (qtyInput) {
+        qtyMinus.addEventListener('click', () => {
+            let val = parseInt(qtyInput.value) || 1;
+            if (val > 1) qtyInput.value = val - 1;
+        });
+        qtyPlus.addEventListener('click', () => {
+            let val = parseInt(qtyInput.value) || 1;
+            qtyInput.value = val + 1;
+        });
+    }
+
+    // Máscara de Data (DD/MM/AAAA)
     function initDateMasks() {
         const dateInputs = document.querySelectorAll('input[data-mask="date"]');
         
